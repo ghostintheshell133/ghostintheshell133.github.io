@@ -1,228 +1,97 @@
-/* =========================================================
-   ЗАДАНИЕ 4. Внешний вид страницы на Bootstrap 5
-   (сетка row/col, карточки card, таблица table,
-   элементы формы form-control/form-check, кнопка btn).
-   Bootstrap подключён в index.html раньше этого файла,
-   поэтому эти правила идут после него и переопределяют
-   цвета Bootstrap под единую цветовую схему проекта
-   (#44608f / #37507a), а шапка и подвал остаются такими
-   же, как в предыдущих заданиях.
-   ========================================================= */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
-    font-family: Arial, sans-serif;
-    color: #1f2937;
-    background-color: #eef1f6;
-}
-
-a {
-    color: #1a56db;
-}
-
-/* ================= HEADER ================= */
-.header {
-    background-color: #44608f;
-}
-
-#logo {
-    width: 64px;
-    height: 64px;
-    display: block;
-}
-
-.header .nav {
-    list-style: none;
+    margin: 0;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-}
-
-.header .nav-item {
-    width: 100%;
-    text-align: center;
-}
-
-.header .nav-link {
-    display: block;
-    font-weight: bold;
-    padding: 6px 0;
-}
-
-.header .nav-link:hover,
-.header .nav-link:focus {
-    text-decoration: underline;
-}
-
-@media (min-width: 768px) {
-    #logo {
-        width: 80px;
-        height: 80px;
-    }
-
-    .header .nav {
-        flex-direction: row;
-        justify-content: flex-start;
-    }
-
-    .header .nav-item {
-        width: auto;
-        text-align: left;
-        margin-right: 20px;
-    }
-}
-
-/* ================= MAIN / КАРТОЧКИ BOOTSTRAP ================= */
-.main {
-    padding: 20px 0 30px;
-}
-
-.card {
-    border-color: #d7dce3;
-}
-
-.section__title {
+    font-family: Arial, sans-serif;
     color: #1f2937;
-    font-size: 20px;
-    margin-bottom: 12px;
+    background:
+        radial-gradient(circle at 5% 10%, rgba(68, 96, 143, 0.45), transparent 35%),
+        radial-gradient(circle at 95% 90%, rgba(55, 80, 122, 0.4), transparent 35%),
+        #eef1f6;
+    background-attachment: fixed;
 }
 
-@media (min-width: 768px) {
-    .main {
-        padding: 30px 0 40px;
-    }
+.hero { flex: 1; text-align: center; padding: 16vh 20px 40px; }
+h1 { margin: 0 0 16px; font-size: clamp(30px, 6vw, 48px); color: #37507a; }
+.hero p { max-width: 440px; margin: 0 auto 32px; line-height: 1.5; color: #4b5563; }
+.footer { padding: 20px; text-align: center; color: #37507a; }
 
-    .section__title {
-        font-size: 22px;
-    }
-}
-
-.links-list {
-    padding-left: 20px;
-}
-
-.links-list li {
-    margin-bottom: 8px;
-}
-
-.links-list .nested-list {
-    margin-top: 5px;
-    padding-left: 20px;
-}
-
-.links-list svg {
-    vertical-align: middle;
-    border: 1px solid #999;
-    max-width: 100%;
-    height: auto;
-}
-
-.hint {
-    font-weight: bold;
-    margin-bottom: 6px;
-}
-
-/* ---------- Таблица: свой цвет шапки поверх Bootstrap ---------- */
-.table thead th {
-    background-color: #44608f;
+.btn {
+    padding: 16px 36px;
+    border: 0;
+    border-radius: 40px;
+    background: linear-gradient(90deg, #2f4a78, #5b7fb8);
+    box-shadow: 0 10px 24px rgba(68, 96, 143, 0.35);
     color: #fff;
+    font: bold 17px Arial, sans-serif;
+    cursor: pointer;
 }
+.btn:hover { filter: brightness(1.1); }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+.btn-wide { width: 100%; margin-top: 16px; }
 
-/* ---------- Форма ---------- */
-.form-legend {
-    font-weight: bold;
-    padding: 0 5px;
-    width: auto;
-    float: none;
-}
-
-fieldset.border {
-    border-color: #d7dce3 !important;
-}
-
-#lang-error,
-#gender-error,
-#bio-error {
-    display: inline-block;
-    margin-top: 6px;
-}
-
-.w-md-auto {
-    width: 100%;
-}
-
-@media (min-width: 768px) {
-    .w-md-auto {
-        width: auto !important;
-    }
-}
-
-/* ---------- Кнопка в цветах проекта ---------- */
-.btn-primary {
-    --bs-btn-bg: #44608f;
-    --bs-btn-border-color: #44608f;
-    --bs-btn-hover-bg: #37507a;
-    --bs-btn-hover-border-color: #37507a;
-    --bs-btn-active-bg: #37507a;
-    --bs-btn-active-border-color: #37507a;
-    --bs-btn-focus-shadow-rgb: 68, 96, 143;
-}
-
-/* ================= FOOTER (без изменений по сравнению с заданием 3) ================= */
-.footer {
-    width: 100%;
-    background-color: #44608f;
-    color: #fff;
-    padding: 20px 0;
-    margin-top: 10px;
-}
-
-.footer__text {
-    text-align: center;
-    font-size: 16px;
-    margin: 0;
-}
-
-@media (min-width: 768px) {
-    .footer__text {
-        text-align: left;
-    }
-}
-
-/* ================= ЗАДАНИЕ 8. Всплывающая форма обратной связи ================= */
-.header .fb-open { width: 100%; background: none; border: 0; }
-@media (min-width: 768px) { .header .fb-open { width: auto; } }
-
-.fb-overlay {
+.overlay {
     position: fixed;
     inset: 0;
-    z-index: 1000;
     display: flex;
     overflow-y: auto;
     padding: 16px;
-    background: rgba(31, 41, 55, 0.6);
+    background: rgba(31, 41, 55, 0.45);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
 }
-.fb-overlay[hidden] { display: none; }
 .fb-lock { overflow: hidden; }
-
-.fb-popup {
+.popup {
     position: relative;
     width: 100%;
     max-width: 520px;
     margin: auto;
-    padding: 22px;
-    background: #fff;
+    padding: 26px;
+    background: #f8f9fc;
     border-top: 6px solid #44608f;
-    border-radius: 8px;
+    border-radius: 24px;
 }
-.fb-close { position: absolute; top: 14px; right: 14px; }
-.fb-popup .form-control:focus,
-.fb-popup .form-check-input:focus {
+.popup h2 { margin: 0 0 18px; }
+.close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    border: 0;
+    background: none;
+    color: #8290a8;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.grid { display: grid; gap: 12px; }
+.field label { display: block; margin-bottom: 4px; font-size: 14px; font-weight: bold; color: #5a6781; }
+.field input, .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #dbe1ec;
+    border-radius: 12px;
+    background: #fff;
+    font: 16px Arial, sans-serif;
+    resize: vertical;
+}
+.field input:focus, .field textarea:focus {
+    outline: 0;
     border-color: #44608f;
-    box-shadow: 0 0 0 0.2rem rgba(68, 96, 143, 0.25);
+    box-shadow: 0 0 0 4px rgba(68, 96, 143, 0.2);
 }
-.fb-popup .form-check-input:checked { background-color: #44608f; border-color: #44608f; }
-.fb-popup summary { color: #1a56db; cursor: pointer; }
-.fb-status { margin: 10px 0 0; text-align: center; }
+@media (min-width: 540px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .field-fio, .field-org, .field-message { grid-column: 1 / -1; }
+}
+
+.check { display: flex; gap: 10px; margin: 16px 0 6px; font-size: 14px; }
+.check input { accent-color: #44608f; }
+details { font-size: 13px; line-height: 1.5; color: #5a6781; }
+summary { color: #44608f; cursor: pointer; }
+.fb-status { margin: 12px 0 0; min-height: 20px; text-align: center; }
+.fb-status.ok { color: #166534; }
+.fb-status.error { color: #b91c1c; }
