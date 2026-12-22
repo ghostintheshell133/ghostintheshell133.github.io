@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Форма обратной связи</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <main class="hero">
@@ -19,8 +19,8 @@
     <div class="popup" role="dialog" aria-modal="true" aria-labelledby="fb-title">
       <button type="button" id="fb-close" class="close" aria-label="Закрыть">&times;</button>
       <h2 id="fb-title">Обратная связь</h2>
-      <!-- Вместо YOUR_FORM_ID вставьте код формы с formcarry.com -->
-      <form id="fb-form" action="https://formcarry.com/s/YOUR_FORM_ID" method="post">
+      <form id="fb-form" action="https://formsubmit.co/semen.taranets@yandex.ru" method="post">
+        <input type="hidden" name="_subject" value="Новая заявка с сайта">
         <div class="grid">
           <div class="field field-fio">
             <label for="fb-fio">ФИО</label>
@@ -50,7 +50,7 @@
         <details>
           <summary>Прочитать политику</summary>
           Данные из формы используются только для ответа на ваше обращение и передаются
-          на почту автора через сервис formcarry.com. До отправки черновик хранится в браузере.
+          на почту автора через сервис formsubmit.co. До отправки черновик хранится в браузере.
         </details>
         <button type="submit" id="fb-submit" class="btn btn-wide">Отправить</button>
         <p id="fb-status" class="fb-status" role="status"></p>
@@ -88,13 +88,14 @@
   function fields() { return form.querySelectorAll('input, textarea'); }
   function save() {
     var data = {};
-    fields().forEach(function (f) { data[f.name] = f.type === 'checkbox' ? f.checked : f.value; });
+    fields().forEach(function (f) { if (f.type === 'hidden') { return; } data[f.name] = f.type === 'checkbox' ? f.checked : f.value; });
     try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
   }
   function restore() {
     try {
       var data = JSON.parse(localStorage.getItem(KEY)) || {};
       fields().forEach(function (f) {
+        if (f.type === 'hidden') { return; }
         if (f.type === 'checkbox') { f.checked = !!data[f.name]; } else { f.value = data[f.name] || ''; }
       });
     } catch (e) {}
@@ -109,25 +110,20 @@
   // Отправка без перезагрузки страницы
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
-      statusLine.className = 'fb-status error';
-      statusLine.textContent = 'Форма ещё не подключена к почте: вставьте код formcarry.';
-      return;
-    }
     submit.disabled = true;
     statusLine.className = 'fb-status';
     statusLine.textContent = 'Отправляем…';
-    fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.code !== 200) { throw new Error(); } }); })
+    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') { throw new Error(j.message); } }); })
       .then(function () {
         form.reset();
         try { localStorage.removeItem(KEY); } catch (err) {}
         statusLine.className = 'fb-status ok';
         statusLine.textContent = 'Сообщение отправлено. Спасибо!';
       })
-      .catch(function () {
+      .catch(function (err) {
         statusLine.className = 'fb-status error';
-        statusLine.textContent = 'Не удалось отправить. Проверьте интернет и попробуйте ещё раз.';
+        statusLine.textContent = /activat/i.test(err && err.message) ? 'Подтвердите форму: откройте письмо от FormSubmit на почте и нажмите кнопку активации.' : 'Не удалось отправить. Проверьте интернет и попробуйте ещё раз.';
       })
       .then(function () { submit.disabled = false; });
   });
