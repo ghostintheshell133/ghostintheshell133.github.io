@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090e">
+  <title>NEON PC — сборка игровых компьютеров</title>
+  <meta name="description" content="Подберите игровой компьютер по разрешению монитора и бюджету. Четыре готовые модели и конфигуратор с расчётом стоимости.">
+  <link rel="icon" href="assets/n.svg">
+  <link rel="preload" href="assets/display.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body id="top">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/n.svg" alt="" width="43" height="34">NEON<span>PC</span></a>
+    <nav id="nav" aria-label="Главное меню">
+      <details>
+        <summary>Компьютеры</summary>
+        <div><a href="#catalog">Все сборки</a><a href="#catalog" data-filter="Full HD">Для Full HD</a><a href="#catalog" data-filter="2K">Для 2K</a><a href="#catalog" data-filter="4K">Для 4K</a></div>
+      </details>
+      <a href="#config">Конфигуратор</a>
+      <details>
+        <summary>О студии</summary>
+        <div><a href="#studio">Как мы работаем</a><a href="#team">Команда</a><a href="#contact">Контакты</a></div>
+      </details>
+      <a href="#reviews">Отзывы</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small stroke" href="#contact">Связаться <i data-icon="up"></i></a>
+    <button class="burger circle" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i data-icon="menu"></i></button>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-label="Игровые компьютеры">
+    <div class="wrap stage">
+      <div class="visual"><div class="showcase pulse" role="img" aria-label="Чёрный игровой компьютер с фиолетовой подсветкой"></div></div>
+      <div class="intro">
+        <div class="kicker">Студия сборки компьютеров</div>
+        <h1>Игровые ПК<br><span>под тебя</span></h1>
+        <p>Подберём комплектующие под твои игры и бюджет. Соберём, протестируем и доставим по России.</p>
+        <div class="actions">
+          <a class="btn" href="#catalog">Выбрать ПК <i data-icon="right"></i></a>
+          <a class="btn stroke" href="#config"><i data-icon="sliders"></i>Конфигуратор</a>
+        </div>
+      </div>
+      <div class="herofoot">
+        <div class="controls">
+          <button class="circle" id="prev" aria-label="Предыдущий ПК"><i data-icon="left"></i></button>
+          <button class="circle" id="next" aria-label="Следующий ПК"><i data-icon="right"></i></button>
+          <div class="count"><b id="num">01</b><div class="track"><div></div></div>04</div>
+        </div>
+        <button id="featured" aria-live="polite"><span>NEON PULSE</span><i data-icon="up"></i></button>
+      </div>
+    </div>
+  </section>
+  <div class="benefits"><div class="wrap row4">
+    <div><i data-icon="shield"></i><div><b>Гарантия до 3 лет</b><span>На комплектующие</span></div></div>
+    <div><i data-icon="cpu"></i><div><b>Ручная сборка</b><span>Аккуратная укладка кабелей</span></div></div>
+    <div><i data-icon="pulse"></i><div><b>Стресс-тесты</b><span>Проверка под нагрузкой</span></div></div>
+    <div><i data-icon="truck"></i><div><b>Доставка по России</b><span>В защитной упаковке</span></div></div>
+  </div></div>
+  <section id="catalog" class="wrap block">
+    <div class="heading"><h2>Готовые сборки</h2>
+      <div id="filters" role="group" aria-label="Разрешение монитора">
+        <button aria-pressed="true">Все</button><button aria-pressed="false">Full HD</button><button aria-pressed="false">2K</button><button aria-pressed="false">4K</button>
+      </div>
+    </div>
+    <div id="cards" class="row4"></div>
+    <p class="fine">Цены ориентировочные. В стоимость входят сборка и тестирование системного блока.</p>
+  </section>
+  <section id="config" class="tint">
+    <div class="wrap block">
+      <div class="kicker">Конфигуратор</div>
+      <h2>Собери свой ПК</h2>
+      <div class="layout config">
+        <div>
+          <label>Модель корпуса<select id="model"></select></label>
+          <div id="parts"></div>
+          <button class="text" id="reset"><i data-icon="reset"></i> Вернуть базовую сборку</button>
+        </div>
+        <div class="summary">
+          <div id="case" class="photo pulse" role="img" aria-label="Корпус компьютера"></div>
+          <div class="bill"><div><strong id="name"></strong><p id="extras"></p></div><output id="total" aria-live="polite"></output></div>
+          <button class="btn" id="reserve">Оставить заявку <i data-icon="right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block" id="studio">
+    <div class="kicker">О студии</div>
+    <h2>Как мы собираем ПК</h2>
+    <div class="layout">
+      <div class="movie">
+        <video muted autoplay loop playsinline poster="assets/rig.jpg" src="assets/build.mp4" aria-label="Комплектующие игрового ПК"></video>
+        <button id="pause" class="circle" aria-label="Остановить видео"><i data-icon="pause"></i></button>
+      </div>
+      <ol class="steps">
+        <li><h3>Подбираем компоненты</h3>Уточняем твои игры, разрешение монитора и бюджет. Согласуем список деталей до покупки.</li>
+        <li><h3>Собираем вручную</h3>Прокладываем кабели за задней стенкой и настраиваем вентиляторы под корпус.</li>
+        <li><h3>Проверяем стабильность</h3>По отдельности нагружаем процессор и видеокарту. Проверяем температуру, шум и частоту кадров в играх.</li>
+        <li><h3>Упаковываем и отправляем</h3>Фиксируем детали внутри корпуса. Кладём в коробку инструкцию для первого запуска и отчёт о тестах.</li>
+      </ol>
+    </div>
+    <div id="team">
+      <h2>Команда</h2>
+      <div class="people">
+        <article><img loading="lazy" src="assets/max.jpg" alt=""><h3>Максим</h3><p>Подбор комплектующих</p></article>
+        <article><img loading="lazy" src="assets/ivan.jpg" alt=""><h3>Иван</h3><p>Сборка и охлаждение</p></article>
+        <article><img loading="lazy" src="assets/anna.jpg" alt=""><h3>Анна</h3><p>Тестирование и поддержка</p></article>
+      </div>
+      <p class="fine">Команда учебной студии вымышленная. Фотографии иллюстративные.</p>
+    </div>
+  </section>
+  <section id="reviews" class="tint">
+    <div class="wrap block">
+      <div class="heading"><h2>Отзывы о сборках</h2><div class="controls">
+        <button aria-label="Предыдущий отзыв" id="back" class="circle"><i data-icon="left"></i></button>
+        <button aria-label="Следующий отзыв" id="forward" class="circle"><i data-icon="right"></i></button>
+      </div></div>
+      <div class="review" aria-live="polite">
+        <div class="photo" id="reviewPhoto"></div>
+        <div><div class="stars"></div><blockquote></blockquote><b id="author"></b><p id="reviewPC"></p></div>
+      </div>
+      <p class="fine">Демонстрационные отзывы для учебного проекта.</p>
+    </div>
+  </section>
+  <section id="faq" class="wrap block">
+    <div class="layout">
+      <div><div class="kicker">FAQ</div><h2>Частые вопросы</h2></div>
+      <div>
+        <details open><summary>Как выбрать сборку под свой монитор?</summary><p>Сначала посмотри разрешение экрана. Для 1920 × 1080 начни с AIR, для 2560 × 1440 — с ICE или PULSE. Для 3840 × 2160 присмотрись к CORE. Для точного подбора укажи игры и желаемую частоту кадров в заявке.</p></details>
+        <details><summary>Можно ли заменить отдельные детали?</summary><p>Да. Выбери модель в конфигураторе и поменяй процессор, видеокарту, память или SSD. Если хочешь сохранить свой накопитель, укажи его модель в комментарии.</p></details>
+        <details><summary>Сколько времени занимает сборка?</summary><p>Если комплектующие есть в наличии, сборка и тесты обычно занимают 2–4 рабочих дня. Срок доставки зависит от города.</p></details>
+        <details><summary>Что входит в стоимость?</summary><p>Цена включает системный блок, сборку, настройку охлаждения и тесты. Монитор, периферия, лицензия Windows и доставка оплачиваются отдельно.</p></details>
+        <details><summary>Как работает гарантия?</summary><p>Срок зависит от конкретной детали и указан в документах на комплектующие. При обращении опиши проблему и приложи номер заказа в сообщении.</p></details>
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="tint">
+    <div class="wrap block layout">
+      <div><div class="kicker">Связаться с нами</div><h2>Обсудим<br>твой <span>ПК?</span></h2>
+        <p>Напиши, во что играешь, какой у тебя монитор и сколько хочешь потратить. Ответ придёт на почту.</p>
+        <a class="mail" href="mailto:semen.taranets@yandex.ru">semen.taranets@yandex.ru <i data-icon="up"></i></a>
+      </div>
+      <form method="post" action="https://formsubmit.co/ajax/semen.taranets@yandex.ru">
+        <div id="selection" hidden><div id="orderText"></div><button type="button" aria-label="Убрать сборку" id="remove">×</button></div>
+        <label>Имя<input name="name" autocomplete="name" placeholder="Твоё имя" required maxlength="100" pattern=".*\S.*"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required placeholder="name@example.ru"></label>
+        <label>Телефон <small>по желанию</small><input type="tel" name="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="24"></label>
+        <label>Сообщение<textarea rows="3" name="message" maxlength="2000" placeholder="Расскажи о своих пожеланиях"></textarea></label>
+        <label class="agree"><input type="checkbox" required>Согласен на передачу данных через FormSubmit автору учебного проекта для ответа на заявку.</label>
+        <button class="btn" type="submit">Отправить заявку <i data-icon="right"></i></button>
+        <div id="status" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="assets/n.svg" alt="" width="38" height="30">NEON<span>PC</span></a><span>© 2026 Таранец Семён · Учебный проект</span><a href="#top">Наверх ↑</a></footer>
+<dialog aria-labelledby="modalName"><button class="circle" id="close" aria-label="Закрыть">×</button><div id="info"></div></dialog>
+</body>
+</html>
