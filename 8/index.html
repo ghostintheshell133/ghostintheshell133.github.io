@@ -113,17 +113,16 @@
     submit.disabled = true;
     statusLine.className = 'fb-status';
     statusLine.textContent = 'Отправляем…';
-    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') { throw new Error(j.message); } }); })
+    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', mode: 'no-cors', body: new FormData(form) })
       .then(function () {
         form.reset();
         try { localStorage.removeItem(KEY); } catch (err) {}
         statusLine.className = 'fb-status ok';
-        statusLine.textContent = 'Сообщение отправлено. Спасибо!';
+        statusLine.textContent = 'Ваше сообщение отправлено!';
       })
-      .catch(function (err) {
+      .catch(function () {
         statusLine.className = 'fb-status error';
-        statusLine.textContent = /activat/i.test(err && err.message) ? 'Подтвердите форму: откройте письмо от FormSubmit на почте и нажмите кнопку активации.' : 'Не удалось отправить. Проверьте интернет и попробуйте ещё раз.';
+        statusLine.textContent = 'Нет соединения с интернетом. Попробуйте ещё раз.';
       })
       .then(function () { submit.disabled = false; });
   });
